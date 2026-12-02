@@ -11,13 +11,13 @@ export const createOrder = mutation({
     // Delivery order fields
     items: v.optional(v.array(v.object({
       name: v.string(),
-      type: v.union(v.literal("burger"), v.literal("liver"), v.literal("sausage"), v.literal("kofta"), v.literal("lasagna"), v.literal("Lasagna"), v.literal(""), v.literal("deserts"), v.literal("appetizers"), v.literal("Bukhari"), v.literal("Mandi"), v.literal("Musakhan"),v.literal("")),
       quantity: v.number(),
       customizations: v.array(v.string()),
       price: v.number(),
     }))),
     
     // Catering order fields
+    readyBy: v.optional(v.string()),
     eventDate: v.optional(v.string()),
     eventLocation: v.optional(v.string()),
     guestCount: v.optional(v.number()),
@@ -47,6 +47,7 @@ export const createOrder = mutation({
       customerPhone: args.customerPhone,
       orderType: args.orderType,
       items: args.items,
+      readyBy: args.readyBy,
       eventDate: args.eventDate,
       eventLocation: args.eventLocation,
       guestCount: args.guestCount,

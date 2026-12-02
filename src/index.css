@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --color-light: #1a1a1a;        /* dark background */
-  --color-dark: #f5f5f5;         /* light text */
-  --gold-primary: #FFD700;       /* brighter gold */
-  --gold-secondary: #B8860B;
-  --gold-gradient: linear-gradient(135deg, #FFD700, #DAA520, #B8860B);
+  --color-light: #f7f1e7;        /* warm ivory background */
+  --color-dark: #493523;         /* espresso text */
+  --gold-primary: #c89548;       /* warm brass accent */
+  --gold-secondary: #805222;
+  --gold-gradient: linear-gradient(135deg, #805222, #9a6a36, #563b27);
 }
 
 .accent-text {
@@ -87,7 +87,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #2d2d2d;
+  background: #eee2cf;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -102,15 +102,15 @@ body {
 /* Auth input and button styles – dark modern */
 .auth-input-field {
   @apply w-full px-4 py-3 rounded-lg bg-transparent border-2 border-transparent focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 outline-none transition-all  hover:shadow-md;
-  color: #f0f0f0;
+  color: #493523;
 }
 
 .auth-input-field::placeholder {
-  color: #a0a0a0;
+  color: #806b55;
 }
 
 .auth-button {
-  @apply w-full px-4 py-3 rounded-lg bg-gradient-to-r from-amber-600 to-yellow-600 text-white font-semibold hover:from-amber-500 hover:to-yellow-500 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply w-full px-4 py-3 rounded-lg bg-gradient-to-r from-amber-200 to-amber-300 text-amber-950 font-semibold hover:from-amber-100 hover:to-amber-200 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed;
   background-size: 200% auto;
   transition: all 0.3s ease;
 }
@@ -121,8 +121,8 @@ body {
 
 /* Animation classes – refined glow */
 @keyframes royal-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.2); }
-  50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.5); }
+  0%, 100% { box-shadow: 0 0 20px rgba(156,105,46,0.15); }
+  50% { box-shadow: 0 0 40px rgba(156,105,46,0.28); }
 }
 
 .royal-glow {
@@ -140,15 +140,15 @@ body {
 /* Royal card hover effects */
 .royal-card {
   transition: all 0.3s ease;
-  border: 1px solid rgba(255, 215, 0, 0.2);
+  border: 1px solid rgba(156,105,46,0.15);
   border-radius: 0.75rem;
   padding: 1.5rem;
 }
 
 .royal-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 25px 40px -10px rgba(255, 215, 0, 0.3);
-  border-color: rgba(255, 215, 0, 0.5);
+  box-shadow: 0 25px 40px -10px rgba(156,105,46,0.2);
+  border-color: rgba(156,105,46,0.28);
 }
 
 /* Responsive container adjustments */
@@ -197,7 +197,7 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: linear-gradient(to right, rgb(69, 26, 3), rgb(29, 14, 1), rgb(69, 26, 3));
+  background: linear-gradient(to right, #f8f0e3, #efe2ce, #f8f0e3);
 }
 
 .logo {

@@ -20,7 +20,6 @@ export function AdminDashboard() {
   
   const [newItem, setNewItem] = useState({
     name: "",
-    type: "burger" as "burger" | "liver" | "sausage" | "kofta" | "lasagna" | "Lasagna" | "drinks" | "deserts" | "appetizers" | "Bukhari" | "Mandi" | "Musakhan",
     description: "",
     basePrice: 0,
     image: null as string | null,
@@ -30,7 +29,7 @@ export function AdminDashboard() {
   if (!orders || !menuItems) {
     return (
       <div className="flex justify-center items-center min-h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-t-transparent" style={{ borderColor: '#fad96e', borderTopColor: 'transparent' }}></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-t-transparent" style={{ borderColor: '#c9954c', borderTopColor: 'transparent' }}></div>
       </div>
     );
   }
@@ -83,7 +82,6 @@ export function AdminDashboard() {
 
       await addMenuItem({
         name: newItem.name,
-        type: newItem.type,
         description: newItem.description,
         basePrice: newItem.basePrice,
         image: imageId,
@@ -93,7 +91,6 @@ export function AdminDashboard() {
       toast.success("Menu item added successfully!");
       setNewItem({
         name: "",
-        type: "burger",
         description: "",
         basePrice: 0,
         image: null,
@@ -120,7 +117,6 @@ export function AdminDashboard() {
       await updateMenuItem({
         itemId: editingItem._id,
         name: editingItem.name,
-        type: editingItem.type,
         description: editingItem.description,
         basePrice: editingItem.basePrice,
         available: editingItem.available,
@@ -178,48 +174,31 @@ export function AdminDashboard() {
   const getStatusStyle = (status: string) => {
     switch (status) {
       case 'pending':
-        return { backgroundColor: '#d97706', color: '#1d0e01' };
+        return { backgroundColor: '#e4c789', color: '#563b27' };
       case 'accepted':
-        return { backgroundColor: '#fad96e', color: '#451a03' };
+        return { backgroundColor: '#d9b879', color: '#563b27' };
       case 'rejected':
-        return { backgroundColor: '#451a03', color: '#fad96e', border: `1px solid #fad96e` };
+        return { backgroundColor: '#fffaf1', color: '#563b27', border: `1px solid #c9954c` };
       case 'completed':
-        return { backgroundColor: '#1d0e01', color: '#fad96e', border: `1px solid #d97706` };
+        return { backgroundColor: '#f1e5d3', color: '#563b27', border: `1px solid #8b592d` };
       default:
-        return { backgroundColor: '#451a03', color: '#fad96e' };
+        return { backgroundColor: '#fffaf1', color: '#563b27' };
     }
   };
 
-  const getItemEmoji = (type: string) => {
-    switch (type) {
-      case 'burger': return '🍔';
-      case 'liver': return '🥪';
-      case 'sausage': return '🌭';
-      case 'kofta': return '🥙';
-      case 'lasagna':
-      case 'Lasagna': return '🍝';
-      case '': return '🥤';
-      case 'deserts': return '🍰';
-      case 'appetizers': return '';
-      case 'Bukhari': return '';
-      case 'Mandi': return '';
-      case 'Musakhan': return '';
-      default: return '🍽️';
-    }
-  };
 
   return (
-    <div className="max-w-7xl mx-auto" style={{ color: '#fad96e' }}>
+    <div className="max-w-7xl mx-auto" style={{ color: '#563b27' }}>
       {/* Admin Header */}
-      <div className="rounded-2xl p-8 mb-8 shadow-2xl" style={{ background: 'linear-gradient(to right, #451a03, #1d0e01, #451a03)', border: `1px solid #fad96e` }}>
+      <div className="rounded-2xl p-8 mb-8 shadow-2xl" style={{ background: 'linear-gradient(to right, #fffaf1, #f1e5d3, #fffaf1)', border: `1px solid #c9954c` }}>
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-4xl font-bold mb-2" style={{ color: '#fad96e' }}>Admin Dashboard</h1>
-            <p style={{ color: '#d97706' }}>Hameed Catering Management System</p>
+            <h1 className="text-4xl font-bold mb-2" style={{ color: '#563b27' }}>Admin Dashboard</h1>
+            <p style={{ color: '#8b592d' }}>Hameed Catering Management System</p>
           </div>
           <div className="text-right">
-            <div className="text-3xl font-bold" style={{ color: '#fad96e' }}>{orders.length}</div>
-            <div style={{ color: '#d97706' }}>Total Orders</div>
+            <div className="text-3xl font-bold" style={{ color: '#563b27' }}>{orders.length}</div>
+            <div style={{ color: '#8b592d' }}>Total Orders</div>
           </div>
         </div>
       </div>
@@ -231,8 +210,8 @@ export function AdminDashboard() {
           className={`px-6 py-3 rounded-lg font-semibold transition-all`}
           style={
             activeTab === 'orders'
-              ? { background: 'linear-gradient(to right, #fad96e, #d97706)', color: '#451a03' }
-              : { backgroundColor: '#1d0e01', color: '#fad96e', border: `1px solid #fad96e` }
+              ? { background: 'linear-gradient(to right, #e4c789, #d3ab64)', color: '#563b27' }
+              : { backgroundColor: '#f1e5d3', color: '#563b27', border: `1px solid #c9954c` }
           }
         >
           📋 Orders Management
@@ -242,8 +221,8 @@ export function AdminDashboard() {
           className={`px-6 py-3 rounded-lg font-semibold transition-all`}
           style={
             activeTab === 'menu'
-              ? { background: 'linear-gradient(to right, #fad96e, #d97706)', color: '#451a03' }
-              : { backgroundColor: '#1d0e01', color: '#fad96e', border: `1px solid #fad96e` }
+              ? { background: 'linear-gradient(to right, #e4c789, #d3ab64)', color: '#563b27' }
+              : { backgroundColor: '#f1e5d3', color: '#563b27', border: `1px solid #c9954c` }
           }
         >
           🍔 Menu Management
@@ -254,58 +233,58 @@ export function AdminDashboard() {
         <>
           {/* Stats Cards */}
           <div className="grid md:grid-cols-4 gap-6 mb-8">
-            <div className="rounded-xl p-6 shadow-lg" style={{ backgroundColor: '#451a03', border: `1px solid #fad96e` }}>
+            <div className="rounded-xl p-6 shadow-lg" style={{ backgroundColor: '#fffaf1', border: `1px solid #c9954c` }}>
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-2xl font-bold" style={{ color: '#fad96e' }}>
+                  <div className="text-2xl font-bold" style={{ color: '#563b27' }}>
                     {orders.filter(o => o.status === 'pending').length}
                   </div>
-                  <div style={{ color: '#d97706' }}>Pending</div>
+                  <div style={{ color: '#8b592d' }}>Pending</div>
                 </div>
-                <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: '#1d0e01' }}>
-                  <span className="text-xl" style={{ color: '#fad96e' }}>⏳</span>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: '#f1e5d3' }}>
+                  <span className="text-xl" style={{ color: '#563b27' }}>⏳</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl p-6 shadow-lg" style={{ backgroundColor: '#451a03', border: `1px solid #fad96e` }}>
+            <div className="rounded-xl p-6 shadow-lg" style={{ backgroundColor: '#fffaf1', border: `1px solid #c9954c` }}>
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-2xl font-bold" style={{ color: '#fad96e' }}>
+                  <div className="text-2xl font-bold" style={{ color: '#563b27' }}>
                     {orders.filter(o => o.status === 'accepted').length}
                   </div>
-                  <div style={{ color: '#d97706' }}>Accepted</div>
+                  <div style={{ color: '#8b592d' }}>Accepted</div>
                 </div>
-                <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: '#1d0e01' }}>
-                  <span className="text-xl" style={{ color: '#fad96e' }}>✅</span>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: '#f1e5d3' }}>
+                  <span className="text-xl" style={{ color: '#563b27' }}>✅</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl p-6 shadow-lg" style={{ backgroundColor: '#451a03', border: `1px solid #fad96e` }}>
+            <div className="rounded-xl p-6 shadow-lg" style={{ backgroundColor: '#fffaf1', border: `1px solid #c9954c` }}>
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-2xl font-bold" style={{ color: '#fad96e' }}>
+                  <div className="text-2xl font-bold" style={{ color: '#563b27' }}>
                     {orders.filter(o => o.status === 'completed').length}
                   </div>
-                  <div style={{ color: '#d97706' }}>Completed</div>
+                  <div style={{ color: '#8b592d' }}>Completed</div>
                 </div>
-                <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: '#1d0e01' }}>
-                  <span className="text-xl" style={{ color: '#fad96e' }}>🎉</span>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: '#f1e5d3' }}>
+                  <span className="text-xl" style={{ color: '#563b27' }}>🎉</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl p-6 shadow-lg" style={{ backgroundColor: '#451a03', border: `1px solid #fad96e` }}>
+            <div className="rounded-xl p-6 shadow-lg" style={{ backgroundColor: '#fffaf1', border: `1px solid #c9954c` }}>
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-2xl font-bold" style={{ color: '#fad96e' }}>
+                  <div className="text-2xl font-bold" style={{ color: '#563b27' }}>
                     {orders.reduce((total, order) => total + order.totalAmount, 0).toFixed(2)}LE
                   </div>
-                  <div style={{ color: '#d97706' }}>Total Revenue</div>
+                  <div style={{ color: '#8b592d' }}>Total Revenue</div>
                 </div>
-                <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: '#1d0e01' }}>
-                  <span className="text-xl" style={{ color: '#fad96e' }}>💰</span>
+                <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: '#f1e5d3' }}>
+                  <span className="text-xl" style={{ color: '#563b27' }}>💰</span>
                 </div>
               </div>
             </div>
@@ -320,8 +299,8 @@ export function AdminDashboard() {
                 className={`px-6 py-3 rounded-lg font-semibold transition-all`}
                 style={
                   filter === status
-                    ? { background: 'linear-gradient(to right, #fad96e, #d97706)', color: '#451a03' }
-                    : { backgroundColor: '#1d0e01', color: '#fad96e', border: `1px solid #fad96e` }
+                    ? { background: 'linear-gradient(to right, #e4c789, #d3ab64)', color: '#563b27' }
+                    : { backgroundColor: '#f1e5d3', color: '#563b27', border: `1px solid #c9954c` }
                 }
               >
                 {status.charAt(0).toUpperCase() + status.slice(1)} ({
@@ -336,65 +315,71 @@ export function AdminDashboard() {
             {filteredOrders.length === 0 ? (
               <div className="text-center py-12">
                 <div className="text-6xl mb-4">📋</div>
-                <h3 className="text-2xl font-bold mb-2" style={{ color: '#fad96e' }}>No Orders Found</h3>
-                <p style={{ color: '#d97706' }}>No orders match the current filter.</p>
+                <h3 className="text-2xl font-bold mb-2" style={{ color: '#563b27' }}>No Orders Found</h3>
+                <p style={{ color: '#8b592d' }}>No orders match the current filter.</p>
               </div>
             ) : (
               filteredOrders.map((order) => (
-                <div key={order._id} className="rounded-2xl shadow-xl overflow-hidden" style={{ backgroundColor: '#451a03', border: `1px solid #fad96e` }}>
+                <div key={order._id} className="rounded-2xl shadow-xl overflow-hidden" style={{ backgroundColor: '#fffaf1', border: `1px solid #c9954c` }}>
                   <div className="p-6">
                     <div className="flex flex-wrap items-start justify-between mb-6">
                       <div className="flex-1 min-w-0 mr-4">
                         <div className="flex items-center space-x-4 mb-2">
-                          <h3 className="text-xl font-bold" style={{ color: '#fad96e' }}>
+                          <h3 className="text-xl font-bold" style={{ color: '#563b27' }}>
                             {order.orderType === 'delivery' ? '🛸 Delivery Order' : '👑 Catering Service'}
                           </h3>
                           <span className={`px-3 py-1 rounded-full text-sm font-semibold`} style={getStatusStyle(order.status)}>
                             {order.status.toUpperCase()}
                           </span>
                         </div>
-                        <div className="text-sm" style={{ color: '#d97706' }}>
+                        <div className="text-sm" style={{ color: '#8b592d' }}>
                           Order ID: {order._id} • {new Date(order._creationTime).toLocaleString()}
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-2xl font-bold" style={{ color: '#fad96e' }}>{order.totalAmount.toFixed(2)}LE</div>
+                        <div className="text-2xl font-bold" style={{ color: '#563b27' }}>{order.totalAmount.toFixed(2)}LE</div>
                       </div>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-6 mb-6">
                       {/* Customer Info */}
-                      <div className="rounded-lg p-4" style={{ backgroundColor: '#1d0e01' }}>
-                        <h4 className="font-semibold mb-3" style={{ color: '#fad96e' }}>Customer Information</h4>
-                        <div className="space-y-2 text-sm" style={{ color: '#d97706' }}>
-                          <div><strong style={{ color: '#fad96e' }}>Name:</strong> {order.customerName}</div>
-                          <div><strong style={{ color: '#fad96e' }}>Email:</strong> {order.customerEmail}</div>
-                          <div><strong style={{ color: '#fad96e' }}>Phone:</strong> {order.customerPhone}</div>
+                      <div className="rounded-lg p-4" style={{ backgroundColor: '#f1e5d3' }}>
+                        <h4 className="font-semibold mb-3" style={{ color: '#563b27' }}>Customer Information</h4>
+                        <div className="space-y-2 text-sm" style={{ color: '#8b592d' }}>
+                          <div><strong style={{ color: '#563b27' }}>Name:</strong> {order.customerName}</div>
+                          <div><strong style={{ color: '#563b27' }}>Email:</strong> {order.customerEmail}</div>
+                          <div><strong style={{ color: '#563b27' }}>Phone:</strong> {order.customerPhone}</div>
                         </div>
                       </div>
 
                       {/* Order Details */}
-                      <div className="rounded-lg p-4" style={{ backgroundColor: '#1d0e01' }}>
-                        <h4 className="font-semibold mb-3" style={{ color: '#fad96e' }}>Order Details</h4>
+                      <div className="rounded-lg p-4" style={{ backgroundColor: '#f1e5d3' }}>
+                        <h4 className="font-semibold mb-3" style={{ color: '#563b27' }}>Order Details</h4>
+                        {order.orderType === 'delivery' && order.readyBy && (
+                          <div className="mb-3 text-sm" style={{ color: '#8b592d' }}>
+                            <strong style={{ color: '#563b27' }}>Ready By:</strong>{' '}
+                            {new Date(order.readyBy).toLocaleString()}
+                          </div>
+                        )}
                         {order.orderType === 'delivery' && order.items && (
-                          <div className="space-y-2 text-sm" style={{ color: '#d97706' }}>
+                          <div className="space-y-2 text-sm" style={{ color: '#8b592d' }}>
                             {order.items.map((item, index) => (
                               <div key={index} className="flex justify-between">
                                 <span>{item.name} x{item.quantity}</span>
-                                <span style={{ color: '#fad96e' }}>{item.price.toFixed(2)}LE</span>
+                                <span style={{ color: '#563b27' }}>{item.price.toFixed(2)}LE</span>
                               </div>
                             ))}
                           </div>
                         )}
                         
                         {order.orderType === 'catering' && (
-                          <div className="space-y-2 text-sm" style={{ color: '#d97706' }}>
-                            <div><strong style={{ color: '#fad96e' }}>Event Date:</strong> {order.eventDate}</div>
-                            <div><strong style={{ color: '#fad96e' }}>Location:</strong> {order.eventLocation}</div>
-                            <div><strong style={{ color: '#fad96e' }}>Guests:</strong> {order.guestCount}</div>
+                          <div className="space-y-2 text-sm" style={{ color: '#8b592d' }}>
+                            <div><strong style={{ color: '#563b27' }}>Event Date:</strong> {order.eventDate}</div>
+                            <div><strong style={{ color: '#563b27' }}>Location:</strong> {order.eventLocation}</div>
+                            <div><strong style={{ color: '#563b27' }}>Guests:</strong> {order.guestCount}</div>
                             {order.cateringItems && (
                               <div className="mt-3">
-                                <strong style={{ color: '#fad96e' }}>Items:</strong>
+                                <strong style={{ color: '#563b27' }}>Items:</strong>
                                 {order.cateringItems.map((item, index) => (
                                   <div key={index} className="ml-2">
                                     {item.item}: {item.quantity} servings
@@ -408,9 +393,9 @@ export function AdminDashboard() {
                     </div>
 
                     {order.notes && (
-                      <div className="rounded-lg p-4 mb-6" style={{ backgroundColor: '#1d0e01' }}>
-                        <h4 className="font-semibold mb-2" style={{ color: '#fad96e' }}>Special Notes</h4>
-                        <p className="text-sm" style={{ color: '#d97706' }}>{order.notes}</p>
+                      <div className="rounded-lg p-4 mb-6" style={{ backgroundColor: '#f1e5d3' }}>
+                        <h4 className="font-semibold mb-2" style={{ color: '#563b27' }}>Special Notes</h4>
+                        <p className="text-sm" style={{ color: '#8b592d' }}>{order.notes}</p>
                       </div>
                     )}
 
@@ -420,14 +405,14 @@ export function AdminDashboard() {
                         <button
                           onClick={() => handleStatusUpdate(order._id, 'accepted')}
                           className="flex-1 min-w-32 py-3 px-6 rounded-lg font-semibold transition-all shadow-lg"
-                          style={{ background: 'linear-gradient(to right, #fad96e, #d97706)', color: '#451a03' }}
+                          style={{ background: 'linear-gradient(to right, #e4c789, #d3ab64)', color: '#563b27' }}
                         >
                           ✅ Accept Order
                         </button>
                         <button
                           onClick={() => handleStatusUpdate(order._id, 'rejected')}
                           className="flex-1 min-w-32 py-3 px-6 rounded-lg font-semibold transition-all shadow-lg"
-                          style={{ background: 'linear-gradient(to right, #451a03, #1d0e01)', color: '#fad96e', border: `1px solid #fad96e` }}
+                          style={{ background: 'linear-gradient(to right, #fffaf1, #f1e5d3)', color: '#563b27', border: `1px solid #c9954c` }}
                         >
                           ❌ Reject Order
                         </button>
@@ -438,7 +423,7 @@ export function AdminDashboard() {
                       <button
                         onClick={() => handleStatusUpdate(order._id, 'completed')}
                         className="w-full py-3 px-6 rounded-lg font-semibold transition-all shadow-lg"
-                        style={{ background: 'linear-gradient(to right, #fad96e, #d97706)', color: '#451a03' }}
+                        style={{ background: 'linear-gradient(to right, #e4c789, #d3ab64)', color: '#563b27' }}
                       >
                         🎉 Mark as Completed
                       </button>
@@ -456,13 +441,13 @@ export function AdminDashboard() {
           {/* Menu Header */}
           <div className="flex justify-between items-center mb-8">
             <div>
-              <h2 className="text-3xl font-bold" style={{ color: '#fad96e' }}>Menu Management</h2>
-              <p style={{ color: '#d97706' }}>Add, edit, and manage menu items</p>
+              <h2 className="text-3xl font-bold" style={{ color: '#563b27' }}>Menu Management</h2>
+              <p style={{ color: '#8b592d' }}>Add, edit, and manage menu items</p>
             </div>
             <button
               onClick={() => setShowAddItem(true)}
               className="px-6 py-3 rounded-lg font-semibold transition-all shadow-lg"
-              style={{ background: 'linear-gradient(to right, #fad96e, #d97706)', color: '#451a03' }}
+              style={{ background: 'linear-gradient(to right, #e4c789, #d3ab64)', color: '#563b27' }}
             >
               ➕ Add New Item
             </button>
@@ -471,9 +456,9 @@ export function AdminDashboard() {
           {/* Menu Items Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {menuItems.map((item) => (
-              <div key={item._id} className="rounded-2xl shadow-xl overflow-hidden" style={{ backgroundColor: '#451a03', border: `1px solid #fad96e` }}>
+              <div key={item._id} className="rounded-2xl shadow-xl overflow-hidden" style={{ backgroundColor: '#fffaf1', border: `1px solid #c9954c` }}>
                 {/* Item Image */}
-                <div className="h-48 flex items-center justify-center relative" style={{ background: 'linear-gradient(to bottom right, #451a03, #1d0e01)' }}>
+                <div className="h-48 flex items-center justify-center relative" style={{ background: 'linear-gradient(to bottom right, #fffaf1, #f1e5d3)' }}>
                   {item.imageUrl ? (
                     <img 
                       src={item.imageUrl} 
@@ -481,35 +466,35 @@ export function AdminDashboard() {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="text-6xl opacity-70" style={{ color: '#fad96e' }}>
-                      {getItemEmoji(item.type)}
+                    <div className="text-6xl opacity-70" style={{ color: '#563b27' }}>
+                      {"🍽️"}
                     </div>
                   )}
-                  <div className="absolute top-4 right-4 px-3 py-1 rounded-full text-sm font-semibold" style={{ backgroundColor: '#fad96e', color: '#451a03' }}>
+                  <div className="absolute top-4 right-4 px-3 py-1 rounded-full text-sm font-semibold" style={{ backgroundColor: '#d9b879', color: '#563b27' }}>
                     LE{item.basePrice}
                   </div>
-                  <div className={`absolute top-4 left-4 px-3 py-1 rounded-full text-sm font-semibold`} style={item.available ? { backgroundColor: '#fad96e', color: '#451a03' } : { backgroundColor: '#451a03', color: '#fad96e', border: `1px solid #fad96e` }}>
+                  <div className={`absolute top-4 left-4 px-3 py-1 rounded-full text-sm font-semibold`} style={item.available ? { backgroundColor: '#d9b879', color: '#563b27' } : { backgroundColor: '#fffaf1', color: '#563b27', border: `1px solid #c9954c` }}>
                     {item.available ? 'Available' : 'Unavailable'}
                   </div>
                 </div>
 
                 {/* Item Details */}
-                <div className="p-6" style={{ backgroundColor: '#1d0e01' }}>
-                  <h3 className="text-xl font-bold mb-2" style={{ color: '#fad96e' }}>{item.name}</h3>
-                  <p className="mb-4 text-sm" style={{ color: '#d97706' }}>{item.description}</p>
+                <div className="p-6" style={{ backgroundColor: '#f1e5d3' }}>
+                  <h3 className="text-xl font-bold mb-2" style={{ color: '#563b27' }}>{item.name}</h3>
+                  <p className="mb-4 text-sm" style={{ color: '#8b592d' }}>{item.description}</p>
                   
                   <div className="flex space-x-2">
                     <button
                       onClick={() => setEditingItem(item)}
                       className="flex-1 py-2 px-4 rounded-lg font-semibold transition-all text-sm"
-                      style={{ background: 'linear-gradient(to right, #fad96e, #d97706)', color: '#451a03' }}
+                      style={{ background: 'linear-gradient(to right, #e4c789, #d3ab64)', color: '#563b27' }}
                     >
                       ✏️ Edit
                     </button>
                     <button
                       onClick={() => handleDeleteItem(item._id)}
                       className="flex-1 py-2 px-4 rounded-lg font-semibold transition-all text-sm"
-                      style={{ background: 'linear-gradient(to right, #451a03, #1d0e01)', color: '#fad96e', border: `1px solid #fad96e` }}
+                      style={{ background: 'linear-gradient(to right, #fffaf1, #f1e5d3)', color: '#563b27', border: `1px solid #c9954c` }}
                     >
                       🗑️ Delete
                     </button>
@@ -522,14 +507,14 @@ export function AdminDashboard() {
           {/* Add Item Modal */}
           {showAddItem && (
             <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
-              <div className="rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" style={{ backgroundColor: '#451a03', border: `1px solid #fad96e` }}>
+              <div className="rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" style={{ backgroundColor: '#fffaf1', border: `1px solid #c9954c` }}>
                 <div className="p-6">
                   <div className="flex justify-between items-center mb-6">
-                    <h3 className="text-2xl font-bold" style={{ color: '#fad96e' }}>Add New Menu Item</h3>
+                    <h3 className="text-2xl font-bold" style={{ color: '#563b27' }}>Add New Menu Item</h3>
                     <button
                       onClick={() => setShowAddItem(false)}
                       className="text-2xl"
-                      style={{ color: '#fad96e' }}
+                      style={{ color: '#563b27' }}
                     >
                       ×
                     </button>
@@ -537,59 +522,36 @@ export function AdminDashboard() {
 
                   <div className="space-y-4">
                     <div>
-                      <label className="block font-semibold mb-2" style={{ color: '#fad96e' }}>Item Name *</label>
+                      <label className="block font-semibold mb-2" style={{ color: '#563b27' }}>Item Name *</label>
                       <input
                         type="text"
                         value={newItem.name}
                         onChange={(e) => setNewItem({...newItem, name: e.target.value})}
                         className="w-full px-4 py-3 border-2 rounded-lg outline-none transition-all"
-                        style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
+                        style={{ backgroundColor: '#f1e5d3', borderColor: '#c9954c', color: '#563b27' }}
                         placeholder="Enter item name"
                       />
                     </div>
 
                     <div>
-                      <label className="block font-semibold mb-2" style={{ color: '#fad96e' }}>Type *</label>
-                      <select
-                        value={newItem.type}
-                        onChange={(e) => setNewItem({...newItem, type: e.target.value as any})}
-                        className="w-full px-4 py-3 border-2 rounded-lg outline-none transition-all"
-                        style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
-                      >
-                        <option value="burger" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Burger</option>
-                        <option value="liver" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Liver</option>
-                        <option value="sausage" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Sausage</option>
-                        <option value="kofta" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Kofta</option>
-                        <option value="lasagna" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Lasagna</option>
-                        <option value="drinks" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Drinks</option>
-                        <option value="deserts" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Deserts</option>
-                        <option value="appetizers" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>appetizers</option>
-                        <option value="Bukhari" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Bukhari</option>
-                        <option value="Mandi" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Mandi</option>
-                        <option value="Musakhan" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Musakhan</option>
-
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block font-semibold mb-2" style={{ color: '#fad96e' }}>Description *</label>
+                      <label className="block font-semibold mb-2" style={{ color: '#563b27' }}>Description *</label>
                       <textarea
                         value={newItem.description}
                         onChange={(e) => setNewItem({...newItem, description: e.target.value})}
                         className="w-full px-4 py-3 border-2 rounded-lg outline-none h-24 resize-none"
-                        style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
+                        style={{ backgroundColor: '#f1e5d3', borderColor: '#c9954c', color: '#563b27' }}
                         placeholder="Enter item description"
                       />
                     </div>
 
                     <div>
-                      <label className="block font-semibold mb-2" style={{ color: '#fad96e' }}>Base Price *</label>
+                      <label className="block font-semibold mb-2" style={{ color: '#563b27' }}>Base Price *</label>
                       <input
                         type="number"
                         value={newItem.basePrice}
                         onChange={(e) => setNewItem({...newItem, basePrice: parseFloat(e.target.value) || 0})}
                         className="w-full px-4 py-3 border-2 rounded-lg outline-none transition-all"
-                        style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
+                        style={{ backgroundColor: '#f1e5d3', borderColor: '#c9954c', color: '#563b27' }}
                         placeholder="Enter base price"
                         min="0"
                         step="0.01"
@@ -597,18 +559,18 @@ export function AdminDashboard() {
                     </div>
 
                     <div>
-                      <label className="block font-semibold mb-2" style={{ color: '#fad96e' }}>Image</label>
+                      <label className="block font-semibold mb-2" style={{ color: '#563b27' }}>Image</label>
                       <input
                         type="file"
                         ref={imageInput}
                         accept="image/*"
                         className="w-full px-4 py-3 border-2 rounded-lg outline-none transition-all"
-                        style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
+                        style={{ backgroundColor: '#f1e5d3', borderColor: '#c9954c', color: '#563b27' }}
                       />
                     </div>
 
                     <div>
-                      <label className="block font-semibold mb-2" style={{ color: '#fad96e' }}>Customizations</label>
+                      <label className="block font-semibold mb-2" style={{ color: '#563b27' }}>Customizations</label>
                       {newItem.customizations.map((custom, index) => (
                         <div key={index} className="flex space-x-2 mb-2">
                           <input
@@ -620,7 +582,7 @@ export function AdminDashboard() {
                               setNewItem({...newItem, customizations: updated});
                             }}
                             className="flex-1 px-3 py-2 border-2 rounded-lg outline-none"
-                            style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
+                            style={{ backgroundColor: '#f1e5d3', borderColor: '#c9954c', color: '#563b27' }}
                             placeholder="Customization name"
                           />
                           <input
@@ -632,7 +594,7 @@ export function AdminDashboard() {
                               setNewItem({...newItem, customizations: updated});
                             }}
                             className="w-24 px-3 py-2 border-2 rounded-lg outline-none"
-                            style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
+                            style={{ backgroundColor: '#f1e5d3', borderColor: '#c9954c', color: '#563b27' }}
                             placeholder="Price"
                             min="0"
                             step="0.01"
@@ -640,7 +602,7 @@ export function AdminDashboard() {
                           <button
                             onClick={() => removeCustomization(index)}
                             className="px-3 py-2 rounded-lg font-bold"
-                            style={{ backgroundColor: '#451a03', color: '#fad96e', border: `1px solid #fad96e` }}
+                            style={{ backgroundColor: '#fffaf1', color: '#563b27', border: `1px solid #c9954c` }}
                           >
                             ×
                           </button>
@@ -649,7 +611,7 @@ export function AdminDashboard() {
                       <button
                         onClick={() => addCustomization()}
                         className="font-semibold"
-                        style={{ color: '#fad96e' }}
+                        style={{ color: '#563b27' }}
                       >
                         + Add Customization
                       </button>
@@ -660,14 +622,14 @@ export function AdminDashboard() {
                     <button
                       onClick={() => setShowAddItem(false)}
                       className="flex-1 py-3 rounded-lg font-semibold transition-all"
-                      style={{ backgroundColor: '#1d0e01', color: '#fad96e', border: `1px solid #fad96e` }}
+                      style={{ backgroundColor: '#f1e5d3', color: '#563b27', border: `1px solid #c9954c` }}
                     >
                       Cancel
                     </button>
                     <button
                       onClick={handleAddItem}
                       className="flex-1 py-3 rounded-lg font-semibold transition-all"
-                      style={{ background: 'linear-gradient(to right, #fad96e, #d97706)', color: '#451a03' }}
+                      style={{ background: 'linear-gradient(to right, #e4c789, #d3ab64)', color: '#563b27' }}
                     >
                       Add Item
                     </button>
@@ -680,14 +642,14 @@ export function AdminDashboard() {
           {/* Edit Item Modal */}
           {editingItem && (
             <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
-              <div className="rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" style={{ backgroundColor: '#451a03', border: `1px solid #fad96e` }}>
+              <div className="rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" style={{ backgroundColor: '#fffaf1', border: `1px solid #c9954c` }}>
                 <div className="p-6">
                   <div className="flex justify-between items-center mb-6">
-                    <h3 className="text-2xl font-bold" style={{ color: '#fad96e' }}>Edit Menu Item</h3>
+                    <h3 className="text-2xl font-bold" style={{ color: '#563b27' }}>Edit Menu Item</h3>
                     <button
                       onClick={() => setEditingItem(null)}
                       className="text-2xl"
-                      style={{ color: '#fad96e' }}
+                      style={{ color: '#563b27' }}
                     >
                       ×
                     </button>
@@ -695,82 +657,60 @@ export function AdminDashboard() {
 
                   <div className="space-y-4">
                     <div>
-                      <label className="block font-semibold mb-2" style={{ color: '#fad96e' }}>Item Name *</label>
+                      <label className="block font-semibold mb-2" style={{ color: '#563b27' }}>Item Name *</label>
                       <input
                         type="text"
                         value={editingItem.name}
                         onChange={(e) => setEditingItem({...editingItem, name: e.target.value})}
                         className="w-full px-4 py-3 border-2 rounded-lg outline-none transition-all"
-                        style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
+                        style={{ backgroundColor: '#f1e5d3', borderColor: '#c9954c', color: '#563b27' }}
                       />
                     </div>
 
                     <div>
-                      <label className="block font-semibold mb-2" style={{ color: '#fad96e' }}>Type *</label>
-                      <select
-                        value={editingItem.type}
-                        onChange={(e) => setEditingItem({...editingItem, type: e.target.value})}
-                        className="w-full px-4 py-3 border-2 rounded-lg outline-none transition-all"
-                        style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
-                      >
-                        <option value="burger" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Burger</option>
-                        <option value="liver" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Liver</option>
-                        <option value="sausage" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Sausage</option>
-                        <option value="kofta" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Kofta</option>
-                        <option value="lasagna" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Lasagna</option>
-                        <option value="drinks" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Drinks</option>
-                        <option value="deserts" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Deserts</option>
-                        <option value="appetizers" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>appetizers</option>
-                        <option value="Bukhari" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Bukhari</option>
-                        <option value="Mandi" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Mandi</option>
-                        <option value="Musakhan" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Musakhan</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block font-semibold mb-2" style={{ color: '#fad96e' }}>Description *</label>
+                      <label className="block font-semibold mb-2" style={{ color: '#563b27' }}>Description *</label>
                       <textarea
                         value={editingItem.description}
                         onChange={(e) => setEditingItem({...editingItem, description: e.target.value})}
                         className="w-full px-4 py-3 border-2 rounded-lg outline-none h-24 resize-none"
-                        style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
+                        style={{ backgroundColor: '#f1e5d3', borderColor: '#c9954c', color: '#563b27' }}
                       />
                     </div>
 
                     <div>
-                      <label className="block font-semibold mb-2" style={{ color: '#fad96e' }}>Base Price *</label>
+                      <label className="block font-semibold mb-2" style={{ color: '#563b27' }}>Base Price *</label>
                       <input
                         type="number"
                         value={editingItem.basePrice}
                         onChange={(e) => setEditingItem({...editingItem, basePrice: parseFloat(e.target.value) || 0})}
                         className="w-full px-4 py-3 border-2 rounded-lg outline-none transition-all"
-                        style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
+                        style={{ backgroundColor: '#f1e5d3', borderColor: '#c9954c', color: '#563b27' }}
                         min="0"
                         step="0.01"
                       />
                     </div>
 
                     <div>
-                      <label className="block font-semibold mb-2" style={{ color: '#fad96e' }}>Available</label>
+                      <label className="block font-semibold mb-2" style={{ color: '#563b27' }}>Available</label>
                       <select
                         value={editingItem.available ? 'true' : 'false'}
                         onChange={(e) => setEditingItem({...editingItem, available: e.target.value === 'true'})}
                         className="w-full px-4 py-3 border-2 rounded-lg outline-none transition-all"
-                        style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
+                        style={{ backgroundColor: '#f1e5d3', borderColor: '#c9954c', color: '#563b27' }}
                       >
-                        <option value="true" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Available</option>
-                        <option value="false" style={{ backgroundColor: '#1d0e01', color: '#fad96e' }}>Unavailable</option>
+                        <option value="true" style={{ backgroundColor: '#f1e5d3', color: '#563b27' }}>Available</option>
+                        <option value="false" style={{ backgroundColor: '#f1e5d3', color: '#563b27' }}>Unavailable</option>
                       </select>
                     </div>
 
                     <div>
-                      <label className="block font-semibold mb-2" style={{ color: '#fad96e' }}>Image</label>
+                      <label className="block font-semibold mb-2" style={{ color: '#563b27' }}>Image</label>
                       <input
                         type="file"
                         ref={imageInput}
                         accept="image/*"
                         className="w-full px-4 py-3 border-2 rounded-lg outline-none transition-all"
-                        style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
+                        style={{ backgroundColor: '#f1e5d3', borderColor: '#c9954c', color: '#563b27' }}
                       />
                       {editingItem.imageUrl && (
                         <div className="mt-2">
@@ -784,7 +724,7 @@ export function AdminDashboard() {
                     </div>
 
                     <div>
-                      <label className="block font-semibold mb-2" style={{ color: '#fad96e' }}>Customizations</label>
+                      <label className="block font-semibold mb-2" style={{ color: '#563b27' }}>Customizations</label>
                       {editingItem.customizations.map((custom: any, index: number) => (
                         <div key={index} className="flex space-x-2 mb-2">
                           <input
@@ -796,7 +736,7 @@ export function AdminDashboard() {
                               setEditingItem({...editingItem, customizations: updated});
                             }}
                             className="flex-1 px-3 py-2 border-2 rounded-lg outline-none"
-                            style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
+                            style={{ backgroundColor: '#f1e5d3', borderColor: '#c9954c', color: '#563b27' }}
                             placeholder="Customization name"
                           />
                           <input
@@ -808,7 +748,7 @@ export function AdminDashboard() {
                               setEditingItem({...editingItem, customizations: updated});
                             }}
                             className="w-24 px-3 py-2 border-2 rounded-lg outline-none"
-                            style={{ backgroundColor: '#1d0e01', borderColor: '#fad96e', color: '#fad96e' }}
+                            style={{ backgroundColor: '#f1e5d3', borderColor: '#c9954c', color: '#563b27' }}
                             placeholder="Price"
                             min="0"
                             step="0.01"
@@ -816,7 +756,7 @@ export function AdminDashboard() {
                           <button
                             onClick={() => removeCustomization(index, true)}
                             className="px-3 py-2 rounded-lg font-bold"
-                            style={{ backgroundColor: '#451a03', color: '#fad96e', border: `1px solid #fad96e` }}
+                            style={{ backgroundColor: '#fffaf1', color: '#563b27', border: `1px solid #c9954c` }}
                           >
                             ×
                           </button>
@@ -825,7 +765,7 @@ export function AdminDashboard() {
                       <button
                         onClick={() => addCustomization(true)}
                         className="font-semibold"
-                        style={{ color: '#fad96e' }}
+                        style={{ color: '#563b27' }}
                       >
                         + Add Customization
                       </button>
@@ -836,14 +776,14 @@ export function AdminDashboard() {
                     <button
                       onClick={() => setEditingItem(null)}
                       className="flex-1 py-3 rounded-lg font-semibold transition-all"
-                      style={{ backgroundColor: '#1d0e01', color: '#fad96e', border: `1px solid #fad96e` }}
+                      style={{ backgroundColor: '#f1e5d3', color: '#563b27', border: `1px solid #c9954c` }}
                     >
                       Cancel
                     </button>
                     <button
                       onClick={handleUpdateItem}
                       className="flex-1 py-3 rounded-lg font-semibold transition-all"
-                      style={{ background: 'linear-gradient(to right, #fad96e, #d97706)', color: '#451a03' }}
+                      style={{ background: 'linear-gradient(to right, #e4c789, #d3ab64)', color: '#563b27' }}
                     >
                       Update Item
                     </button>

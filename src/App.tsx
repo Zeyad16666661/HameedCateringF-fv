@@ -9,15 +9,14 @@ import { AdminDashboard } from "./components/AdminDashboard";
 import { MenuPage } from "./components/MenuPage";
 import { CateringPage } from "./components/CateringPage";
 import { OrderHistory } from "./components/OrderHistory";
-import Logo from "./assets/logorm2.webp";
-import Logo2 from "./assets/logorm3.webp";
+import Logo from "./assets/hameed-logo2.png";
 
 export default function App() {
   return (
     <div
       className="min-h-screen"
       style={{
-        background: "linear-gradient(to bottom right, #451a03, #1d0e01, #451a03)",
+        background: "linear-gradient(to bottom right, #fffaf1, #f1e5d3, #fffaf1)",
       }}
     >
       <Content />
@@ -52,7 +51,7 @@ function Content() {
         <div
           className="w-16 h-16 border-4 border-t-transparent rounded-full animate-spin"
           style={{
-            borderColor: "#facc15",
+            borderColor: "#cf9f4c",
             borderTopColor: "transparent",
           }}
         ></div>
@@ -64,22 +63,22 @@ function Content() {
     <div className="min-h-screen">
       {/* الهيدر */}
       <header
-        className="relative text-white shadow-2xl overflow-hidden"
+        className="relative text-amber-950 shadow-2xl overflow-hidden"
         style={{
-          background: "linear-gradient(to right, #451a03, #1d0e01, #451a03)",
+          background: "linear-gradient(to right, #fffaf1, #f1e5d3, #fffaf1)",
         }}
       >
         <div
           className="absolute top-0 left-0 right-0 h-0.5"
           style={{
-            background: "linear-gradient(to right, transparent, #facc15, transparent)",
+            background: "linear-gradient(to right, transparent, #cf9f4c, transparent)",
           }}
         ></div>
 
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: "linear-gradient(to bottom, rgba(250,204,21,0.1), transparent)",
+            background: "linear-gradient(to bottom, rgba(156,105,46,0.08), transparent)",
           }}
         ></div>
 
@@ -90,7 +89,7 @@ function Content() {
                 <div
                   className="w-12 h-12 rounded-full flex items-center justify-center shadow-2xl"
                   style={{
-                    background: "linear-gradient(to bottom right, #facc15, #d97706)",
+                    background: "linear-gradient(to bottom right, #e4c789, #d3ab64)",
                   }}
                 >
                   <img src={Logo} alt="Logo" />
@@ -100,7 +99,7 @@ function Content() {
                 <h1 className="text-3xl font-bold tracking-wide gradient-text">
                   Hameed Catering
                 </h1>
-                <p className="text-sm italic" style={{ color: "#d97706" }}>
+                <p className="text-sm italic" style={{ color: "#8b592d" }}>
                   Food and Services
                 </p>
               </div>
@@ -118,11 +117,11 @@ function Content() {
                       style={
                         currentPage === "home"
                           ? {
-                              background: "linear-gradient(to right, #facc15, #d97706)",
-                              color: "#451a03",
-                              boxShadow: "0 10px 15px -3px rgba(250,204,21,0.3)",
+                              background: "linear-gradient(to right, #cf9f4c, #8b592d)",
+                              color: "#563b27",
+                              boxShadow: "0 10px 15px -3px rgba(156,105,46,0.18)",
                             }
-                          : { color: "#fadd8c", backgroundColor: "rgba(69,26,3,0.5)" }
+                          : { color: "#664524", backgroundColor: "rgba(98,66,39,0.08)" }
                       }
                     >
                       Home
@@ -135,11 +134,11 @@ function Content() {
                       style={
                         currentPage === "orders"
                           ? {
-                              background: "linear-gradient(to right, #facc15, #d97706)",
-                              color: "#451a03",
-                              boxShadow: "0 10px 15px -3px rgba(250,204,21,0.3)",
+                              background: "linear-gradient(to right, #cf9f4c, #8b592d)",
+                              color: "#563b27",
+                              boxShadow: "0 10px 15px -3px rgba(156,105,46,0.18)",
                             }
-                          : { color: "#fadd8c", backgroundColor: "rgba(69,26,3,0.5)" }
+                          : { color: "#664524", backgroundColor: "rgba(98,66,39,0.08)" }
                       }
                     >
                       Orders
@@ -155,7 +154,7 @@ function Content() {
         <div
           className="absolute bottom-0 left-0 right-0 h-0.5"
           style={{
-            background: "linear-gradient(to right, transparent, #facc15, transparent)",
+            background: "linear-gradient(to right, transparent, #cf9f4c, transparent)",
           }}
         ></div>
       </header>
@@ -186,24 +185,24 @@ function LoginPage() {
       <div
         className="rounded-2xl shadow-2xl overflow-hidden backdrop-blur-sm"
         style={{
-          backgroundColor: "#451a03",
-          border: "1px solid rgba(250,204,21,0.3)",
+          backgroundColor: "#fffaf1",
+          border: "1px solid rgba(156,105,46,0.18)",
         }}
       >
         <div
           className="relative p-8 text-center"
           style={{
-            background: "linear-gradient(to right, #451a03, #1d0e01, #451a03)",
+            background: "linear-gradient(to right, #fffaf1, #f1e5d3, #fffaf1)",
           }}
         >
           <div className="relative z-10">
-            <img src={Logo2} alt="Logo2" />
+            <img src={Logo} alt="Hameed Catering logo" />
           </div>
 
           <div
             className="absolute bottom-0 left-0 right-0 h-0.5"
             style={{
-              background: "linear-gradient(to right, transparent, #facc15, transparent)",
+              background: "linear-gradient(to right, transparent, #cf9f4c, transparent)",
             }}
           ></div>
         </div>
@@ -215,7 +214,7 @@ function LoginPage() {
         <div
           className="h-2"
           style={{
-            background: "linear-gradient(to right, rgba(250,204,21,0.5), #d97706, rgba(250,204,21,0.5))",
+            background: "linear-gradient(to right, rgba(156,105,46,0.24), #8b592d, rgba(156,105,46,0.24))",
           }}
         ></div>
       </div>

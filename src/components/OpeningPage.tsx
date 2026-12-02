@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import logo from "../assets/logorm3.webp"; // ضع هنا مسار اللوجو
+import logo from "../assets/hameed-logo2.png";
 
 interface OpeningPageProps {
   onFinish: () => void; // وظيفة لتغيير الصفحة بعد الانتهاء

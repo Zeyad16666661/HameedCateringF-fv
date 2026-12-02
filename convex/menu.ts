@@ -49,7 +49,6 @@ export const getAllMenuItems = query({
 export const addMenuItem = mutation({
   args: {
     name: v.string(),
-    type: v.union(v.literal("burger"), v.literal("liver"), v.literal("sausage"), v.literal("kofta"), v.literal("lasagna"), v.literal("Lasagna"), v.literal("drinks"), v.literal("deserts"), v.literal("appetizers"), v.literal("Bukhari"), v.literal("Mandi"), v.literal("Musakhan"), v.literal("")),
     description: v.string(),
     basePrice: v.number(),
     image: v.optional(v.id("_storage")),
@@ -80,7 +79,6 @@ export const updateMenuItem = mutation({
   args: {
     itemId: v.id("menuItems"),
     name: v.optional(v.string()),
-    type: v.optional(v.union(v.literal("burger"), v.literal("liver"), v.literal("sausage"), v.literal("kofta"), v.literal("lasagna"), v.literal("Lasagna"), v.literal("drinks"), v.literal("deserts"), v.literal("appetizers"), v.literal("Bukhari"), v.literal("Mandi"), v.literal("Musakhan"), v.literal(""))),
     description: v.optional(v.string()),
     basePrice: v.optional(v.number()),
     image: v.optional(v.id("_storage")),
@@ -153,7 +151,6 @@ export const seedMenuItems = mutation({
     const menuItems = [
       {
         name: "Burger",
-        type: "burger" as const,
         description: "Premium beef patty with royal sauce, sealed in our signature Hameed style",
         basePrice: 25,
         available: true,
@@ -166,7 +163,6 @@ export const seedMenuItems = mutation({
       },
       {
         name: "Liver Sandwich",
-        type: "liver" as const,
         description: "Tender liver with golden spices, wrapped in vintage style",
         basePrice: 20,
         available: true,
@@ -179,7 +175,6 @@ export const seedMenuItems = mutation({
       },
       {
         name: "Sausage ",
-        type: "sausage" as const,
         description: "Premium sausage with classic herbs, sealed for freshness",
         basePrice: 22,
         available: true,
@@ -192,7 +187,6 @@ export const seedMenuItems = mutation({
       },
       {
         name: "Kofta Delight",
-        type: "kofta" as const,
         description: "Hand-crafted kofta with royal spices, sealed to perfection",
         basePrice: 28,
         available: true,
@@ -205,7 +199,6 @@ export const seedMenuItems = mutation({
       },
       {
         name: "Lasagna Supreme",
-        type: "lasagna" as const,
         description: "Layers of pasta, meat, and cheese baked to perfection with royal herbs",
         basePrice: 35,
         available: true,
@@ -218,7 +211,6 @@ export const seedMenuItems = mutation({
       },
       {
         name: "Cola",
-        type: "drinks" as const,
         description: "Refreshing cola with a royal twist, served ice cold",
         basePrice: 8,
         available: true,
@@ -230,7 +222,6 @@ export const seedMenuItems = mutation({
       },
       {
         name: "Golden Tiramisu",
-        type: "deserts" as const,
         description: "Classic Italian dessert with a golden royal touch",
         basePrice: 18,
         available: true,

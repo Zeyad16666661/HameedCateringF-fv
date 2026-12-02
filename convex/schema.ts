@@ -13,13 +13,14 @@ const applicationTables = {
     // Delivery order fields
     items: v.optional(v.array(v.object({
       name: v.string(),
-      type: v.union(v.literal("burger"), v.literal("liver"), v.literal("sausage"), v.literal("kofta"), v.literal("lasagna"), v.literal("Lasagna"), v.literal("drinks"), v.literal("deserts"), v.literal("appetizers"), v.literal("Bukhari"), v.literal("Mandi"), v.literal("Musakhan"), v.literal("")),
+      type: v.optional(v.string()),
       quantity: v.number(),
       customizations: v.array(v.string()),
       price: v.number(),
     }))),
     
     // Catering order fields
+    readyBy: v.optional(v.string()),
     eventDate: v.optional(v.string()),
     eventLocation: v.optional(v.string()),
     guestCount: v.optional(v.number()),
@@ -38,7 +39,7 @@ const applicationTables = {
 
   menuItems: defineTable({
     name: v.string(),
-    type: v.union(v.literal("burger"), v.literal("liver"), v.literal("sausage"), v.literal("kofta"), v.literal("lasagna"), v.literal("Lasagna"), v.literal("drinks"), v.literal("deserts"), v.literal("appetizers"), v.literal("Bukhari"), v.literal("Mandi"), v.literal("Musakhan"), v.literal("")),
+    type: v.optional(v.string()),
     description: v.string(),
     basePrice: v.number(),
     image: v.optional(v.id("_storage")),
@@ -48,7 +49,6 @@ const applicationTables = {
       price: v.number(),
     })),
   })
-    .index("by_type", ["type"])
     .index("by_availability", ["available"]),
 };
 
