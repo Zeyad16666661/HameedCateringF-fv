@@ -38,11 +38,17 @@ function Content() {
   }, [loggedInUser]);
 
   // توجيه الأدمن تلقائياً إلى لوحة التحكم
+  const visiblePage = !isAdmin && currentPage === "admin" ? "home" : currentPage;
+
   useEffect(() => {
-    if (isAuthenticated && loggedInUser && isAdmin && currentPage !== "admin") {
+    if (authLoading || loggedInUser === undefined) return;
+
+    if (isAuthenticated && isAdmin && currentPage !== "admin") {
       setCurrentPage("admin");
+    } else if ((!isAuthenticated || !isAdmin) && currentPage === "admin") {
+      setCurrentPage("home");
     }
-  }, [isAuthenticated, loggedInUser, isAdmin, currentPage]);
+  }, [authLoading, isAuthenticated, loggedInUser, isAdmin, currentPage]);
 
   // انتظار حتى يتم تحميل بيانات المستخدم بشكل كامل
   if (authLoading || loggedInUser === undefined) {
@@ -112,10 +118,10 @@ function Content() {
                     <button
                       onClick={() => setCurrentPage("home")}
                       className={`px-4 py-2 rounded-lg transition-all duration-300 ${
-                        currentPage === "home" ? "shadow-lg" : "hover:bg-opacity-50"
+                        visiblePage === "home" ? "shadow-lg" : "hover:bg-opacity-50"
                       }`}
                       style={
-                        currentPage === "home"
+                        visiblePage === "home"
                           ? {
                               background: "linear-gradient(to right, #cf9f4c, #8b592d)",
                               color: "#563b27",
@@ -129,10 +135,10 @@ function Content() {
                     <button
                       onClick={() => setCurrentPage("orders")}
                       className={`px-4 py-2 rounded-lg transition-all duration-300 ${
-                        currentPage === "orders" ? "shadow-lg" : "hover:bg-opacity-50"
+                        visiblePage === "orders" ? "shadow-lg" : "hover:bg-opacity-50"
                       }`}
                       style={
-                        currentPage === "orders"
+                        visiblePage === "orders"
                           ? {
                               background: "linear-gradient(to right, #cf9f4c, #8b592d)",
                               color: "#563b27",
@@ -167,10 +173,10 @@ function Content() {
             <AdminDashboard />
           ) : (
             <>
-              {currentPage === "home" && <CustomerHome onNavigate={setCurrentPage} />}
-              {currentPage === "menu" && <MenuPage onBack={() => setCurrentPage("home")} />}
-              {currentPage === "catering" && <CateringPage onBack={() => setCurrentPage("home")} />}
-              {currentPage === "orders" && <OrderHistory onBack={() => setCurrentPage("home")} />}
+              {visiblePage === "home" && <CustomerHome onNavigate={setCurrentPage} />}
+              {visiblePage === "menu" && <MenuPage onBack={() => setCurrentPage("home")} />}
+              {visiblePage === "catering" && <CateringPage onBack={() => setCurrentPage("home")} />}
+              {visiblePage === "orders" && <OrderHistory onBack={() => setCurrentPage("home")} />}
             </>
           )
         )}
