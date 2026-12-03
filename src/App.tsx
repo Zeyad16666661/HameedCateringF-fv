@@ -97,12 +97,10 @@ function Content() {
                 className="h-14 w-auto object-contain"
               />
               <div>
-                <h1 className="text-3xl font-bold tracking-wide gradient-text">
+                <h1 className="text-2xl font-bold leading-tight tracking-wide gradient-text sm:text-3xl">
                   Hameed Catering
+                  <span className="block text-base sm:text-lg">and food service</span>
                 </h1>
-                <p className="text-sm italic" style={{ color: "#8b592d" }}>
-                  Food and Services
-                </p>
               </div>
             </div>
 

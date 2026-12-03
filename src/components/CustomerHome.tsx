@@ -19,13 +19,13 @@ export function CustomerHome({ onNavigate }: CustomerHomeProps) {
       {/* Hero Section */}
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold mb-4" style={{ color: '#563b27' }}>
-          Hameed Catering Food & Services
+          Hameed Catering and food service
         </h1>
         <div className="my-6">
           <BrandSlogan />
         </div>
         <p className="text-xl mb-8" style={{ color: '#8b592d' }}>
-         ✨ Hameed Catering & Food Services✨
+         ✨ Hameed Catering and food service ✨
 Premium meals for gatherings, events, parties & birthdays 🍽️
 Top-quality ingredients with unforgettable flavor that keeps you coming back 🔥
 We serve your occasions with food that looks amazing.and tastes even better 😍
