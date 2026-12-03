@@ -91,16 +91,11 @@ function Content() {
         <div className="container mx-auto px-4 py-6 relative z-10">
           <div className="flex justify-between items-center">
             <div className="flex items-center space-x-4">
-              <div className="ornamental-border w-14 h-14 rounded-full flex items-center justify-center">
-                <div
-                  className="w-12 h-12 rounded-full flex items-center justify-center shadow-2xl"
-                  style={{
-                    background: "linear-gradient(to bottom right, #e4c789, #d3ab64)",
-                  }}
-                >
-                  <img src={Logo} alt="Logo" />
-                </div>
-              </div>
+              <img
+                src={Logo}
+                alt="Hameed Catering logo"
+                className="h-14 w-auto object-contain"
+              />
               <div>
                 <h1 className="text-3xl font-bold tracking-wide gradient-text">
                   Hameed Catering
